@@ -1,0 +1,147 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Velvet Tasks</title>
+
+    <!-- Typography (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+
+  <body>
+    <!-- Ambient background -->
+    <div class="bg" aria-hidden="true">
+      <div class="bg__orb bg__orb--1"></div>
+      <div class="bg__orb bg__orb--2"></div>
+      <div class="bg__grid"></div>
+    </div>
+
+    <main class="app" aria-label="To-Do List Application">
+      <header class="app__header">
+        <div class="brand" aria-label="Velvet Tasks">
+          <div class="brand__mark" aria-hidden="true">
+            <span class="brand__dot"></span>
+          </div>
+          <div class="brand__text">
+            <h1 class="brand__title">Velvet Tasks</h1>
+            <p class="brand__subtitle">Premium focus. Zero clutter.</p>
+          </div>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <span class="stats__pill" id="statsPill">0 tasks</span>
+        </div>
+      </header>
+
+      <section class="panel" aria-label="Task Composer">
+        <form class="composer" id="taskForm" autocomplete="off">
+          <label class="composer__label" for="taskInput">Add a task</label>
+
+          <div class="composer__row">
+            <div class="input">
+              <span class="input__icon" aria-hidden="true">
+                <!-- plus -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 5v14M5 12h14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+
+              <input
+                id="taskInput"
+                name="task"
+                type="text"
+                placeholder="e.g., Review pull requests"
+                maxlength="140"
+                aria-describedby="hint"
+              />
+            </div>
+
+            <button class="btn btn--primary" type="submit" id="addBtn">
+              <span class="btn__text">Add</span>
+              <span class="btn__icon" aria-hidden="true">
+                <!-- arrow -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 12h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M13 6l6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="composer__meta">
+            <p class="hint" id="hint">
+              Tip: Press <kbd>Enter</kbd> to add. Keep tasks short and actionable.
+            </p>
+            <p class="error" id="error" role="alert" aria-live="assertive"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel--list" aria-label="Tasks">
+        <div class="listHeader">
+          <h2 class="listHeader__title">Your tasks</h2>
+
+          <div class="listHeader__actions">
+            <button class="btn btn--ghost" id="clearCompletedBtn" type="button">
+              Clear completed
+            </button>
+          </div>
+        </div>
+
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty__icon" aria-hidden="true">
+            <!-- spark -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2l1.4 6.1L20 10l-6.6 1.9L12 18l-1.4-6.1L4 10l6.6-1.9L12 2Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <h3 class="empty__title">Nothing here yet</h3>
+          <p class="empty__text">
+            Add your first task and build momentum. Clean slate, sharp focus.
+          </p>
+        </div>
+
+        <ul class="tasks" id="taskList" aria-label="Task list"></ul>
+      </section>
+
+      <footer class="app__footer">
+        <p class="footer__text">
+          Local-only storage —
+          <span class="footer__muted">your tasks stay on this device.</span>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
